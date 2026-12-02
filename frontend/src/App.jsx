@@ -32,6 +32,9 @@ import {
 
 import "./App.css";
 
+// Deployed Render Backend URL
+const API_BASE = "https://ai-response-validator.onrender.com";
+
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "Analytics", icon: ChartNoAxesCombined },
@@ -60,11 +63,11 @@ function App() {
   const [analytics, setAnalytics] = useState(null);
   const [dashboardLoading, setDashboardLoading] = useState(true);
 
-  // Load analytics from backend
+  // Load analytics from deployed backend
   async function loadAnalytics() {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/analytics"
+        `${API_BASE}/api/analytics`
       );
 
       const data = await response.json();
@@ -102,7 +105,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/evaluate",
+        `${API_BASE}/api/evaluate`,
         {
           method: "POST",
           headers: {
